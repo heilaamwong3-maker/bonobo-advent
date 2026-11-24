@@ -1,0 +1,46 @@
+// VISUAL BITS OF THE ENVELOPE
+// creating a variable envelopes, selecting all the elements that have the class envelope (+ document refers to the html file)
+const envelopes = document.querySelectorAll('.envelope');
+
+// defining a function for openEnvelope, taking an event as the parameter
+function openEnvelope(event) {
+
+    // creating a variable today, setting it to the current date
+    const today = new Date();
+
+    // creating a variable day, setting it to the number of the id of the event target which is the envelope that was clicked
+    const day = Number(event.target.id);
+
+    // creating a variable unlockDate, setting it to the date of the day the envelope can be accessed (11=dec), taking day from the id
+    const unlockDate = new Date(2026, 10, day);
+
+    // checking if today is less than unlockDate, in which case it will alert "bonobo should wait"
+    if (today < unlockDate) {
+        alert("bonobo should wait");
+        return;
+    }
+
+    // changing the source of the image to the opened envelope
+    event.target.src = "assets/envelope_opened.png";
+
+    // storing opened envelopes in local storage, so that they remain opened when the page is refreshed
+    localStorage.setItem(day, "opened");
+
+    // opening the html file for the day in the same window 
+    // window.open("open day depending on which const day is.html", open on same window);
+    // ` backticks allow for variables to be added to the string so that the correct day shows up
+    window.open(`days/day${day}.html`, '_self');
+}
+
+// adding an event listener to each envelope, listening for the click event, and calling openEnvelope
+// forEach is like a for loop
+// => is an arrow function, which is a shorthand for function() {} - so for each envelope, run the following
+envelopes.forEach(envelope => {
+    // adding an event listener to the envelope, listening for the click event, and calling openEnvelope
+    envelope.addEventListener('click', openEnvelope);
+    if (localStorage.getItem(envelope.id) === "opened") {
+        envelope.src = "assets/envelope_opened.png";
+    }
+});
+
+localStorage.clear(); // Clear local storage for testing purposes

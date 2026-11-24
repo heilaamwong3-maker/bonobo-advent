@@ -1,0 +1,30 @@
+body {
+    background-color: #F5E8D8;
+    font-family: Georgia, serif;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 3em;
+    color: #8B5E3C;
+    margin-bottom: 20px;
+}
+
+.calendar {
+    margin-top: 70px;
+}
+
+.envelope {
+    width: 200px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+
+
+.envelope:hover {
+    transform: scale(1.08) rotate(-3deg);
+}

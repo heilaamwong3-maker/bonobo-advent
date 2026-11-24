@@ -1,0 +1,2 @@
+1. set month back to 11 in js
+2. delete the testing clear local storage in js
