@@ -1,3 +1,4 @@
+/* setting background colour */
 body {
     background-color: #F5E8D8;
     font-family: Georgia, serif;
@@ -6,16 +7,14 @@ body {
     padding: 30px;
 }
 
+/* styling the heading */
 h1 {
     font-size: 3em;
     color: #8B5E3C;
     margin-bottom: 20px;
 }
 
-.calendar {
-    margin-top: 70px;
-}
-
+/* styling the envelope image */
 .envelope {
     width: 200px;
     height: auto;
@@ -23,8 +22,46 @@ h1 {
     transition: transform 0.3s ease;
 }
 
-
-
+/* adding a hover effect to the envelope image */
 .envelope:hover {
     transform: scale(1.08) rotate(-3deg);
+}
+
+/* styling the Christmas tree image */
+#christmas-tree {
+    width: 1000px;
+    height: auto;
+    margin: auto;
+    animation: shake 3s infinite;
+}
+
+/* defining the shake animation for the Christmas tree image */
+@keyframes shake {
+    0% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(5deg);
+    }
+}
+
+/* styling the "to_calendar" button */
+#to_calendar {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background-color: #F5A2AD;
+    color: #F5E8D8;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: Georgia, serif;
+    text-decoration: none;
 }
