@@ -1,4 +1,4 @@
-// VISUAL BITS OF THE ENVELOPE
+// ENVELOPE CLICKING + ANIMATION
 // creating a variable envelopes, selecting all the elements that have the class envelope (+ document refers to the html file)
 const envelopes = document.querySelectorAll('.envelope');
 
@@ -31,6 +31,19 @@ function openEnvelope(event) {
     // ` backticks allow for variables to be added to the string so that the correct day shows up
     window.open(`days/day${day}.html`, '_self');
 }
+
+// selecting all the elements with the class calendar_png and storing them in a variable returnEnvelope
+const returnEnvelope = document.querySelectorAll('.calendar_png');
+
+// defining a function returnToCalendar, which will redirect the user to the calendar page
+function returnToCalendar() {
+    window.location.href = '../calendar.html';
+}
+
+// adding an event listener to each return envelope, listening for the click event, and calling returnToCalendar
+returnEnvelope.forEach(returnEnvelope => {
+    returnEnvelope.addEventListener('click', returnToCalendar);
+});
 
 // adding an event listener to each envelope, listening for the click event, and calling openEnvelope
 // forEach is like a for loop

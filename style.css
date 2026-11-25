@@ -22,9 +22,36 @@ h1 {
     transition: transform 0.3s ease;
 }
 
+/* styling the calendar image */
+.calendar_png {
+    width: 400px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
 /* adding a hover effect to the envelope image */
 .envelope:hover {
     transform: scale(1.08) rotate(-3deg);
+}
+
+/* adding a hover effect to the calendar image */
+.calendar_png:hover {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.envelope-container {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+}
+
+.number {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    font-size: 20px;
+    pointer-events: none;
 }
 
 /* styling the Christmas tree image */
@@ -33,6 +60,12 @@ h1 {
     height: auto;
     margin: auto;
     animation: shake 3s infinite;
+}
+
+#parchment {
+    width: 1000px;
+    height: auto;
+    margin: auto;
 }
 
 /* defining the shake animation for the Christmas tree image */
@@ -64,4 +97,12 @@ h1 {
     transition: background-color 0.3s ease;
     font-family: Georgia, serif;
     text-decoration: none;
+}
+
+.message {
+    font-size: 1.2em;
+    color: #8B5E3C;
+    line-height: 1.5;
+    max-width: 1000px;
+    margin: 20px auto;
 }
