@@ -113,3 +113,20 @@ h1 {
     height: auto;
     margin: auto;
 }
+
+/* styling the "song" links */
+.song {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background-color: #F5A2AD;
+    color: #F5E8D8;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: Georgia, serif;
+    text-decoration: none;
+    width: 500px;
+}

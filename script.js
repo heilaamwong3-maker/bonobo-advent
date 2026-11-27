@@ -56,4 +56,4 @@ envelopes.forEach(envelope => {
     }
 });
 
-localStorage.clear(); // Clear local storage for testing purposes
+// localStorage.clear(); // Clear local storage for testing purposes
