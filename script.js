@@ -124,14 +124,19 @@ document.addEventListener(
                     clearInterval(countdown);
                     gameOver = true;
                     alert(`Game Over!\nYour final score: ${score}`);
+                    if (score >= 20) {
+                        alert("you have done well, PLABONO")
+                    } else {
+                        alert("try again to find out who you truly are bonobo")
+                    }
                     startButton.disabled = false;
                     endButton.disabled = true;
                 }
-            }, 1000);
+            }, 600);
 
             moleInterval = setInterval(() => {
                 if (!gameOver) comeout();
-            }, 1000);
+            }, 600);
 
             console.log("Game started");
         }
