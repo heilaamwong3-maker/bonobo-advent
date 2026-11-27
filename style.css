@@ -106,3 +106,10 @@ h1 {
     max-width: 1000px;
     margin: 20px auto;
 }
+
+/* styling the day2 puzzle image */
+#day2puzzle {
+    width: 1000px;
+    height: auto;
+    margin: auto;
+}
