@@ -137,6 +137,15 @@ h1 {
     margin: auto;
 }
 
+.things_about_you {
+    background-color: #F5E8D8;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 1000px;
+    margin: 20px auto;
+    text-align: left;
+}
+
 /* day 5 specific stuff */
 .game-info {
     display: flex;
