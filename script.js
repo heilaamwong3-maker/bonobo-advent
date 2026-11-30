@@ -12,7 +12,7 @@ function openEnvelope(event) {
     const day = Number(event.target.id);
 
     // creating a variable unlockDate, setting it to the date of the day the envelope can be accessed (11=dec), taking day from the id
-    const unlockDate = new Date(2026, 10, day);
+    const unlockDate = new Date(2026, 11, day);
 
     // checking if today is less than unlockDate, in which case it will alert "bonobo should wait"
     if (today < unlockDate) {
@@ -159,4 +159,4 @@ document.addEventListener(
     });
 
 
-localStorage.clear(); // Clear local storage for testing purposes
+// localStorage.clear(); // Clear local storage for testing purposes
