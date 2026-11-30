@@ -153,6 +153,13 @@ h1 {
     align-self: center;
 }
 
+#day8doodle {
+    width: 1000px;
+    height: auto;
+    margin: auto;
+    align-self: center;
+}
+
 /* day 5 specific stuff */
 .game-info {
     display: flex;
