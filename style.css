@@ -146,6 +146,13 @@ h1 {
     text-align: left;
 }
 
+#uber_voucher {
+    width: 500px;
+    height: auto;
+    margin: auto;
+    align-self: center;
+}
+
 /* day 5 specific stuff */
 .game-info {
     display: flex;
