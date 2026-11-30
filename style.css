@@ -160,6 +160,10 @@ h1 {
     align-self: center;
 }
 
+#Vaseline_14 {
+    text-align: left;
+}
+
 /* day 5 specific stuff */
 .game-info {
     display: flex;
