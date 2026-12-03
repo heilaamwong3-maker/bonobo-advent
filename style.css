@@ -261,3 +261,9 @@ h1 {
     max-width: 1000px;
     margin: 20px auto;
 }
+
+#day11vouchers {
+    width: 1000px;
+    height: auto;
+    margin: auto;
+}
