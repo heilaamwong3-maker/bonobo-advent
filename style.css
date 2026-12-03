@@ -231,3 +231,19 @@ h1 {
         background-image: url("assets/ED.JPG");
     }
 }
+
+#card_puzzle {
+    width: 1000px;
+    height: auto;
+    margin: auto;
+}
+
+#day10rules {
+    font-size: 1.2em;
+    color: #8B5E3C;
+    line-height: 1.5;
+    max-width: 1000px;
+    margin: 20px auto;
+    text-align: left;
+    margin-left: 300px;
+}
