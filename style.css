@@ -114,6 +114,12 @@ h1 {
     margin: auto;
 }
 
+#day14 {
+    width: 1000px;
+    height: auto;
+    margin: auto;
+}
+
 /* styling the "song" links */
 .song {
     display: block;
