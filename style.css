@@ -273,3 +273,9 @@ h1 {
     height: auto;
     margin: auto;
 }
+
+#sheet_music {
+    width: 1000px;
+    height: 1000px;
+    margin: auto;
+}
