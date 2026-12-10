@@ -160,3 +160,81 @@ document.addEventListener(
 
 
 // localStorage.clear(); // Clear local storage for testing purposes
+
+// day 17
+
+
+const missions = {
+    lunch: {
+        title: "LUNCH AT G&D",
+        objective: "Get lunch at G&Ds with your girlfriend.",
+        bonus: "Buy her meal.",
+        reward: "+ ♥ Girlfriend is well fed",
+    },
+    flowers: {
+        title: "FLOWERS FOR GIRLFRIEND",
+        objective: "Buy flowers for your girlfriend.",
+        reward: "+ ♥ Girlfriend will appreciate this",
+    },
+    port_meadow: {
+        title: "PORT MEADOW",
+        objective: "Take your girlfriend to Port Meadow.",
+        bonus: "Go after dark.",
+        reward: "+ ♥ Nostalgia and romance",
+    },
+    train: {
+        title: "TRAIN TO LONDON",
+        objective: "Take your girlfriend to London.",
+        reward: "+ ★ New area unlocked",
+    },
+    picnic: {
+        title: "PICNIC AT SOUTH PARK",
+        objective: "Go to South Park with your girlfriend for a picnic.",
+        bonus: "Bring the picnic blanket.",
+        reward: "+ ♥ Relationship strengthened",
+    },
+    cafe: {
+        title: "CAFE DATE",
+        objective: "Take your girlfriend to a cafe.",
+        bonus: "Buy her chocolates.",
+        reward: "+ ♥ Quality time increased"
+    },
+    seoulplaza: {
+        title: "BUY SNACKS AT SEOUL PLAZA",
+        objective: "Buy a snack and a drink for your girlfriend at Seoul Plaza.",
+        reward: "+ ★ Inventory restocked"
+    }
+};
+
+
+function openMission(id, marker) {
+    const mission = missions[id];
+    if (!mission) return;
+
+    document.getElementById("mission-title").textContent = mission.title;
+    document.getElementById("mission-objective").textContent = mission.objective;
+    document.getElementById("mission-bonus").textContent = mission.bonus;
+    document.getElementById("mission-reward").textContent = mission.reward;
+
+    const popup = document.getElementById("missionpopup");
+
+    popup.style.left = marker.style.left;
+    popup.style.top = marker.style.top;
+    popup.style.display = "block";
+}
+
+function closeMission() {
+    document.getElementById("missionpopup").style.display = "none";
+}
+
+
+const map = document.getElementById("oxfordmap");
+
+map.addEventListener("click", function (event) {
+    const rect = map.getBoundingClientRect();
+
+    const left = ((event.clientX - rect.left) / rect.width) * 100;
+    const top = ((event.clientY - rect.top) / rect.height) * 100;
+
+    console.log(`left: ${left.toFixed(2)}%; top: ${top.toFixed(2)}%;`);
+});

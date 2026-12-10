@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CHRISTMAS</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <h1>Day 17 - missions for my bo</h1>
+
+    <div class="mapcontainer">
+        <img src="../assets/oxfordmap.png" alt="oxfordmap" id="oxfordmap">
+
+        <button class="missionmarker" style="left: 32.12%; top: 33.22%;" onmouseenter="openMission('lunch', this)"
+            onmouseleave="closeMission()">
+            L
+        </button>
+
+        <button class="missionmarker" style="left: 37.45%; top: 52.96%;" onmouseenter="openMission('flowers', this)"
+            onmouseleave="closeMission()">
+            F
+        </button>
+
+        <button class="missionmarker" style="left: 17.82%; top: 17.35%;" onmouseenter="openMission('port_meadow', this)"
+            onmouseleave="closeMission()">
+            P
+        </button>
+
+        <button class="missionmarker" style="left: 21.82%; top: 50.60%;" onmouseenter="openMission('train', this)"
+            onmouseleave="closeMission()">
+            T
+        </button>
+
+        <button class="missionmarker" style="left: 63.39%; top: 56.40%;" onmouseenter="openMission('picnic', this)"
+            onmouseleave="closeMission()">
+            P
+        </button>
+
+        <button class="missionmarker" style="left: 80%; top: 35.64%;" onmouseenter="openMission('cafe', this)"
+            onmouseleave="closeMission()">
+            C
+        </button>
+
+        <button class="missionmarker" style="left: 55.88%; top: 64.33%;" onmouseenter="openMission('seoulplaza', this)"
+            onmouseleave="closeMission()">
+            S
+        </button>
+
+        <div id="missionpopup" class="missionpopup">
+            <h2 id="mission-title"></h2>
+            <p id="mission-reward"></p>
+            <p id="mission-objective"></p>
+            <p id="mission-bonus"></p>
+        </div>
+
+
+    </div>
+
+    <img src="../assets/calendar.png" alt="calendar" class="calendar_png" , id="calendar_png">
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

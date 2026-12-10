@@ -285,3 +285,98 @@ h1 {
     height: auto;
     margin: auto;
 }
+
+/* day 17 specific stuff */
+.mapcontainer {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    margin: auto;
+}
+
+#oxfordmap {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.missionmarker {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #F648AC;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid black;
+    transform: translate(-50%, -50%);
+}
+
+.missionmarker:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.missionpopup {
+    display: none;
+    position: absolute;
+    transform: translate(20px, -50%);
+    width: 300px;
+    max-width: 80vw;
+    box-sizing: border-box;
+    background: #101b34;
+    color: white;
+    border-top: 4px solid #e73e9b;
+    padding: 15px;
+    z-index: 100;
+    pointer-events: none;
+    text-align: left;
+}
+
+.mission-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.mission-heading {
+    flex: 1;
+}
+
+#mission-title {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 20px 8px 0;
+}
+
+#mission-reward {
+    color: #e73e9b;
+    font-size: 15px;
+    margin: 0;
+}
+
+#mission-objective,
+#mission-bonus {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.close-popup {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
