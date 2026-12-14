@@ -1,3 +1,70 @@
+// why is this so silly why it doesnt initialise when its down there huh 
+const day22buttons = {
+    cuddle: {
+        name: "Emergency CUDS",
+        message: "VIRTUAL CUDDLE ATTACK! CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS CUDS + 1 huge cuddle reserved upon reunion."
+    },
+    kimchis: {
+        name: "Emergency KIMCHIS",
+        message: "VIRTUAL KIMCHI ATTACK! KIMCHIS KIMCHIS KIMCHIS KIMCHIS KIMCHIS KIMCHIS KIMCHIS KIMCHIS KIMCHIS KIMCHIS KIMCHIS KIMCHIS + 48 kimchis upon reunion. the kimchis are fermenting..."
+    },
+    missing_you: {
+        name: "I MISS U",
+        message: "i miss u too bonobo. i miss u so much. just a few more sleepiessss."
+    },
+    bedtime: {
+        name: "Goodnight my bonobo",
+        message: "goodnight my bonobo. sleep well and dream of me. i love you so much. wish i could cuddle you to sleep tonigh."
+    },
+    morning: {
+        name: "Good morning my bonobo",
+        message: "good morning my bonobo. i hope you'll have a good day today. missing u lots but u make sure to have fun and vibe."
+    },
+    afternoon: {
+        name: "Good afternoon my bonobo",
+        message: "good afternoon my bonobo. u having fun? make sure to eat and drink enough stuff!"
+    },
+    compliments: {
+        name: "u incredible bonobo",
+        message: "never forget u are the cutest most handsome funny smart bo in existence"
+    },
+    love: {
+        name: "i love you",
+        message: "i love you so much bo bo, even when im not there in person"
+    },
+    stess: {
+        name: "if im stessy",
+        message: "i love you - that's not changing. sorry for being stessy bonobo, its probably cause i miss u too much"
+    },
+    u_stess: {
+        name: "if u stessy",
+        message: "DONT BE STESSY BONOBO THERES NOTHING TO BE STESSY ABOUT!! i love you so muchhhhhhhh. if the stess is cause of me apologies hehe... can't wait for you to come to me in a few days :) if u just stessed, thats ok, tell me about it tho and i can send you cute pics of my silly bo pace. or anything else. love u always"
+    },
+    maintenance: {
+        name: "ERROR 404: GIRLFRIEND NOT FOUND.",
+        message: "Recommended action: administer snacks, initiate video call, and await reunion."
+    },
+    blep: {
+        name: "BLEP."
+    },
+    simulator: {
+        name: "bonobo simulator",
+        message: "bonoboooooo... where are you.... attention please.... hi. hihihihihihihihi. can we do cudddddsssssssss. HUMPH i want attention!! bo bo bo bo bo bo bo bo bo bo. come hereeeeeeeeeeee. i nub uuuuuuuuu booooooooooooo booooooooooo."
+    },
+    motivation: {
+        name: "bonobo motivation",
+        message: "YOU CAN DO IT MY BO! I DONT KNOW WHAT YOU'RE DOING BUT U GOT THIS BO BO!"
+    },
+    gnames: {
+        name: "games",
+        message: "u playing games??? call this bono!!! i wanna seeeeeeee"
+    },
+    text: {
+        name: "text me bonoooooo",
+        message: "i miss u so much i wanna see your face and minibo and hear your voice and text you pmease..."
+    }
+};
+
 // ENVELOPE CLICKING + ANIMATION
 // creating a variable envelopes, selecting all the elements that have the class envelope (+ document refers to the html file)
 const envelopes = document.querySelectorAll('.envelope');
@@ -238,3 +305,21 @@ map.addEventListener("click", function (event) {
 
     console.log(`left: ${left.toFixed(2)}%; top: ${top.toFixed(2)}%;`);
 });
+
+// day 22
+
+function openPopup(id) {
+    const button = day22buttons[id];
+
+    if (!button) return;
+
+    document.getElementById("day22-title").textContent = button.name;
+    document.getElementById("day22-message").textContent = button.message;
+
+    document.getElementById("message-popup").style.display = "block";
+}
+
+
+function closeButton() {
+    document.getElementById("message-popup").style.display = "none";
+}

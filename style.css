@@ -402,3 +402,59 @@ h1 {
     margin: 20px auto;
     text-align: left;
 }
+
+/* day 22 specific stuff */
+.day22_button_container {
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.day22_button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background-color: #F5A2AD;
+    color: #F5E8D8;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: Georgia, serif;
+    margin-top: 2%;
+    margin-left: 1%;
+
+}
+
+.day22_button:hover {
+    background-color: #F5C2D0;
+    transform: translateY(-3px);
+}
+
+.message-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    max-width: 85vw;
+    box-sizing: border-box;
+    padding: 25px;
+    background: #FFF0F5;
+    border: 1px solid #E6B4CB;
+    border-radius: 16px;
+    color: #8D3C65;
+    text-align: center;
+    z-index: 1000;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
