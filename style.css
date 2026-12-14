@@ -386,3 +386,19 @@ h1 {
     height: auto;
     margin: auto;
 }
+
+#port_meadow_stars,
+#dec21_stars {
+    width: 1000px;
+    height: auto;
+    margin: auto;
+}
+
+#day21_text {
+    font-size: 1em;
+    color: #8B5E3C;
+    line-height: 1.5;
+    max-width: 1000px;
+    margin: 20px auto;
+    text-align: left;
+}
