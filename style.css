@@ -120,6 +120,11 @@ h1 {
     margin: auto;
 }
 
+.day24poem {
+    text-align: left;
+    margin-left: 27%;
+}
+
 /* styling the "song" links */
 .song {
     display: block;

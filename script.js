@@ -62,7 +62,7 @@ const day22buttons = {
     text: {
         name: "text me bonoooooo",
         message: "i miss u so much i wanna see your face and minibo and hear your voice and text you pmease..."
-    }
+    },
 };
 
 // ENVELOPE CLICKING + ANIMATION
