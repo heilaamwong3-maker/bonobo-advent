@@ -474,7 +474,7 @@ function checkAnswers() {
     if (!filled) {
         result.textContent = "you haven't finished yet, my bo! ♡";
     } else if (correct) {
-        result.textContent = "MERRY CHRISTMAS MY BONOBO!!! ♡ you've finished the tingyyyyy yay :) i hope this wasn't too much puzzling haha. anyway, loves u very much, can't wait to see you soon, hopefully i havent been to stessy and if i have i shall make it up with kimchis when we're back. loves you!!";
+        result.textContent = "MERRY CHRISTMAS MY BONOBO!!! ♡ you've finished the tingyyyyy yay :) i hope this wasn't too much puzzling haha. anyway, loves u very much, can't wait to see you soon, hopefully i havent been to stessy and if i have i shall make it up with kimchis when we're back. as usual i could just fill this with all the things that you're incredible at such as being cute and pretty and smart and funny etc (which is still true ofc) but ye im happy with u, thank u for being here for me and being patient and being my bestest pend and bopend. you make me happy even if i dont always feel that way. you're the bestest bopend i could've ever asked for. loves you!!";
     } else {
         result.textContent = "not quite my bo, try again ♡";
     }
