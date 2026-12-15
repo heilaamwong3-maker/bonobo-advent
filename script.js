@@ -297,14 +297,16 @@ function closeMission() {
 
 const map = document.getElementById("oxfordmap");
 
-map.addEventListener("click", function (event) {
-    const rect = map.getBoundingClientRect();
+if (map) {
+    map.addEventListener("click", function (event) {
+        const rect = map.getBoundingClientRect();
 
-    const left = ((event.clientX - rect.left) / rect.width) * 100;
-    const top = ((event.clientY - rect.top) / rect.height) * 100;
+        const left = ((event.clientX - rect.left) / rect.width) * 100;
+        const top = ((event.clientY - rect.top) / rect.height) * 100;
 
-    console.log(`left: ${left.toFixed(2)}%; top: ${top.toFixed(2)}%;`);
-});
+        console.log(`left: ${left.toFixed(2)}%; top: ${top.toFixed(2)}%;`);
+    });
+}
 
 // day 22
 
@@ -323,3 +325,159 @@ function openPopup(id) {
 function closeButton() {
     document.getElementById("message-popup").style.display = "none";
 }
+
+// day 25 crossword
+
+const crosswordAnswers = [
+    "A....K......K...",
+    "GLAIVE..B...I...",
+    "A....L..O.PENNIB",
+    "I..SAPIENZA.G...",
+    "N..H....O.T.F..P",
+    ".LIONEL.B.C.R..A",
+    "...U..APOTHEOSIS",
+    ".POLARS...E.S..T",
+    ".R.D..EMITS.TOIL",
+    "FOREVER....P...I",
+    ".M.R..C....L...V",
+    ".I.SCOURGE.ADORE",
+    ".S....T....B...S",
+    ".E....THEPOOL...",
+    "......E....N....",
+    ".FINGERAGE.O...."
+]
+
+
+function getCrosswordNumbers() {
+    const numbers = {};
+    let clueNumber = 1;
+
+    const rows = crosswordAnswers.length;
+    const cols = 16;
+
+    for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+
+            // Ignore black squares.
+            if (crosswordAnswers[row][col] === ".") continue;
+
+            // Check whether this starts an across word.
+            const startsAcross =
+                (col === 0 || crosswordAnswers[row][col - 1] === ".") &&
+                col + 1 < cols &&
+                crosswordAnswers[row][col + 1] !== ".";
+
+            // Check whether this starts a down word.
+            const startsDown =
+                (row === 0 || crosswordAnswers[row - 1][col] === ".") &&
+                row + 1 < rows &&
+                crosswordAnswers[row + 1][col] !== ".";
+
+            if (startsAcross || startsDown) {
+                numbers[`${row}-${col}`] = clueNumber;
+                clueNumber++;
+            }
+        }
+    }
+
+    return numbers;
+}
+
+function createCrossword() {
+    const grid = document.getElementById("crossword_grid");
+
+    if (!grid) return;
+
+    grid.innerHTML = "";
+    const clueNumbers = getCrosswordNumbers();
+
+    crosswordAnswers.forEach((row, rowIndex) => {
+        [...row].forEach((letter, colIndex) => {
+            if (letter === ".") {
+                const block = document.createElement("div");
+                block.className = "crossword_black";
+                grid.appendChild(block);
+                return;
+            }
+            const cell = document.createElement("input");
+
+            cell.type = "text";
+            cell.className = "crossword_cell";
+            cell.maxLength = 1;
+
+            cell.dataset.row = rowIndex;
+            cell.dataset.col = colIndex;
+
+            cell.addEventListener("input", () => {
+                cell.value = cell.value
+                    .replace(/[^a-zA-Z]/g, "")
+                    .toUpperCase()
+                    .slice(0, 1);
+
+                document.getElementById("crossword_result").textContent = "";
+            });
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "crossword_square";
+
+            const key = `${rowIndex}-${colIndex}`;
+
+            if (clueNumbers[key] !== undefined) {
+                const number = document.createElement("span");
+                number.className = "crossword_number";
+                number.textContent = clueNumbers[key];
+
+                wrapper.appendChild(number);
+            }
+
+            wrapper.appendChild(cell);
+            grid.appendChild(wrapper);
+
+        });
+    });
+}
+
+
+function checkAnswers() {
+    const cells = document.querySelectorAll(
+        "#crossword_grid .crossword_cell"
+    );
+
+    let correct = true;
+    let filled = true;
+
+    cells.forEach(cell => {
+        const row = Number(cell.dataset.row);
+        const col = Number(cell.dataset.col);
+
+        const expected = crosswordAnswers[row][col];
+        const actual = cell.value.toUpperCase();
+
+        if (actual === "") {
+            filled = false;
+        }
+
+        if (actual !== expected) {
+            correct = false;
+
+            console.log(
+                `Wrong at row ${row + 1}, column ${col + 1}: ` +
+                `expected "${expected}", got "${actual}"`
+            );
+
+            cell.style.backgroundColor = "#FFCCCC";
+        }
+    });
+
+    const result = document.getElementById("crossword_result");
+
+    if (!filled) {
+        result.textContent = "you haven't finished yet, my bo! ♡";
+    } else if (correct) {
+        result.textContent = "MERRY CHRISTMAS MY BONOBO!!! ♡";
+    } else {
+        result.textContent = "not quite my bo, try again ♡";
+    }
+}
+
+createCrossword();

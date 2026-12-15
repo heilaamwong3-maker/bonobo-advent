@@ -463,3 +463,110 @@ h1 {
     font-size: 22px;
     cursor: pointer;
 }
+
+/* crossword */
+
+.crossword_grid {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    width: min(95%, 800px);
+    margin: 30px auto;
+    border: 2px solid #F648AC;
+}
+
+.crossword_cell {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #8B5E3C;
+    border-radius: 0;
+    text-align: center;
+    font-size: clamp(10px, 2vw, 22px);
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 0;
+}
+
+.crossword_cell:focus {
+    background: #FFF0F5;
+    outline: 2px solid #F5A2AD;
+    outline-offset: -2px;
+}
+
+.crossword_black {
+    aspect-ratio: 1;
+    background: #F5A2AD;
+    border: 1px solid #F5A2AD;
+    box-sizing: border-box;
+}
+
+.check_answers {
+    padding: 12px 25px;
+    background: #F5A2AD;
+    color: #F5E8D8;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.check_answers:hover {
+    background: #F5C2D0;
+}
+
+#crossword_result {
+    color: #8B5E3C;
+    font-size: 1.2em;
+    margin: 20px auto;
+}
+
+.crossword_square {
+    position: relative;
+    aspect-ratio: 1;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.crossword_square .crossword_cell {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.crossword_number {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(7px, 0.9vw, 11px);
+    font-weight: normal;
+    color: #333333;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+#crossword_clues {
+    text-align: left;
+    margin-left: 20%;
+}
+
+#table th {
+    font-weight: bold;
+}
+
+#table td {
+    font-weight: normal;
+}
+
+#table td:first-child,
+#table th:first-child {
+    padding-right: 80px;
+}
+
+#promise_image {
+    height: 50px
+}
