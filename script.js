@@ -474,7 +474,7 @@ function checkAnswers() {
     if (!filled) {
         result.textContent = "you haven't finished yet, my bo! ♡";
     } else if (correct) {
-        result.textContent = "MERRY CHRISTMAS MY BONOBO!!! ♡";
+        result.textContent = "MERRY CHRISTMAS MY BONOBO!!! ♡ you've finished the tingyyyyy yay :) i hope this wasn't too much puzzling haha. anyway, loves u very much, can't wait to see you soon, hopefully i havent been to stessy and if i have i shall make it up with kimchis when we're back. loves you!!";
     } else {
         result.textContent = "not quite my bo, try again ♡";
     }
